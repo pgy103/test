@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공학용 계산기</title>
+<meta name="claude:search" content="삼각함수, 로그, 거듭제곱, 순열·조합, 메모리를 갖춘 공학용 계산기(scientific calculator). 버튼이나 키보드로 수식을 입력하고 커서로 고치면 결과를 미리 보여준다. 도·라디안·그레이드, 과학·공학 표기, 분수 변환, 물리 상수, 계산 기록을 지원한다. 코발트색 바탕 위에 회녹색 액정을 단 학생용 계산기 모양.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1d48d1,#0b1538);--body:light-dark(#eceef1,#272b35);--edge:light-dark(#b4bac6,#12151c);--num:light-dark(#fff,#4a505e);--numink:light-dark(#14171f,#fff);--fn:light-dark(#2b303c,#171a22);--acc:#e8432a;--alt:#a9c1ff;--line:#ffffff3d;--soft:#d5dfff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 "IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo",sans-serif;padding:clamp(16px,3vw,40px) 16px 40px;overflow-x:clip}
+.wrap{max-width:960px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;justify-items:center}
+h1{font-size:32px;line-height:1.05;font-weight:600;margin:0 0 18px}
+.left{width:100%;max-width:420px}
+.calc{background:var(--body);border-radius:26px 26px 38px 38px;padding:16px;box-shadow:inset 0 2px 0 light-dark(#fff,#424857),0 7px 0 var(--edge),0 26px 34px -12px #0007}
+.lcd{background:linear-gradient(#bccab6,#cbd6c3);color:#141b14;border-radius:12px;padding:8px 14px 10px;border:5px solid #1a1d25;box-shadow:inset 0 3px 7px #0005;margin-bottom:14px}
+.stat{display:flex;gap:10px;font-size:13px;font-weight:600;align-items:center;height:30px}
+.stat i{font-style:normal;opacity:.2}.stat i.on{opacity:1}
+.stat button{margin-left:auto;height:30px;padding:0 8px;background:none;box-shadow:none;color:inherit;font-size:13px;font-weight:600}
+#ex{width:100%;border:0;background:none;color:inherit;font:500 20px/1.4 "IBM Plex Sans KR",system-ui,sans-serif;padding:2px 0;outline:0;caret-color:#b3200a}
+#ex::placeholder{color:#141b1499}
+#out{height:52px;display:flex;align-items:center;justify-content:flex-end;font-size:40px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+#out.pre{opacity:.58}#out sup{font-size:.6em;align-self:flex-start;margin-top:.1em}
+#out.msg{font-size:16px;white-space:normal;text-align:right;line-height:1.3}
+#keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 7px}
+button{font:inherit;border:0;cursor:pointer;border-radius:10px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#keys button{height:46px;padding:0;background:var(--fn);color:#fff;box-shadow:0 3px 0 light-dark(#0c0e14,#07080b);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:16px;font-weight:500;white-space:nowrap}
+#keys button small{font-size:13px;color:var(--alt);font-weight:400}
+#keys button:active,#keys button.hit{transform:translateY(2px);box-shadow:0 1px 0 #000}
+#keys .num{height:52px;background:var(--num);color:var(--numink);font-size:22px;box-shadow:0 3px 0 light-dark(#aab1be,#20242d)}
+#keys .op{background:light-dark(#cfd5e0,#363c4a)}
+#keys .red{background:var(--acc);color:#fff;box-shadow:0 3px 0 #94200f;font-size:18px}
+#keys .eq{font-size:26px}
+#keys .sh{background:var(--alt);color:#0d1c52;box-shadow:0 3px 0 #5875c4}
+#keys .sh[aria-pressed=true]{background:#fff;outline:3px solid #1d48d1;outline-offset:-3px}
+#keys [data-a="!hyp"][aria-pressed=true]{background:#fff;color:#0d1c52}
+.shift #keys .two{background:light-dark(#1d48d1,#2c53cf)}
+button:focus-visible{outline:3px solid #ffd9d2;outline-offset:2px}
+.side{width:100%;max-width:420px;display:grid;gap:26px;align-content:start}
+h2{font-size:20px;font-weight:600;margin:0;display:flex;justify-content:space-between;align-items:center;height:44px}
+h2 button,.row button{background:none;color:#fff}
+h2 button{height:44px;padding:0 10px;font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.list{border-top:1px solid var(--line);max-height:310px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff73 transparent}
+.row{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.row button{min-height:48px;padding:6px 8px;border-radius:6px;text-align:left;overflow-wrap:anywhere}
+.row button:hover{background:#ffffff1f}
+.row .e{flex:1;color:var(--soft)}.row .r{font-weight:600;text-align:right;max-width:55%}
+#con button{width:100%;display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:8px;align-items:center}
+#con b{font-size:18px;font-weight:600}#con span:last-child{text-align:right;font-size:14px;color:var(--soft)}
+p{margin:10px 0 0;font-size:14px;color:var(--soft)}
+@media(min-width:760px){.wrap{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;justify-items:stretch}.side{max-width:none;padding-top:50px}}
+@media(max-width:400px){.calc{padding:12px}#keys{gap:8px 6px}#keys button{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="left">
+    <h1>공학용 계산기</h1>
+    <div class="calc" id="calc">
+      <div class="lcd">
+        <div class="stat"><i id="s-shift">SHIFT</i><i id="s-hyp">hyp</i><i id="s-m">M</i><i id="s-ang" class="on">DEG</i><i id="s-fmt" class="on"></i><button type="button" id="copy">복사</button></div>
+        <input id="ex" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="수식을 입력하세요" aria-label="수식">
+        <div id="out" role="status">0</div>
+      </div>
+      <div id="keys"></div>
+    </div>
+  </main>
+  <div class="side">
+    <section><h2>계산 기록 <button type="button" id="clr">모두 지우기</button></h2>
+      <div class="list" id="hist"></div>
+      <p id="hint"></p></section>
+    <section><h2>물리 상수</h2><div class="list" id="con"></div>
+      <p>누르면 값이 수식에 들어갑니다. SI 단위, CODATA 2022 기준.</p></section>
+    <p>키보드로도 입력할 수 있어요. sin( · sqrt( · log( · pi · ^ · ! 를 그대로 치고, Enter는 계산, Esc는 전체 지우기입니다. 2π처럼 생략한 곱셈은 ×와 같은 순위로 계산합니다.</p>
+  </div>
+</div>
+<script>
+/*ENGINE*/
+const Engine=(()=>{
+  const RE=/\s+|((?:\d+\.?\d*|\.\d+)(?:E[+\-−]?\d+)?)|((?:sin|cos|tan)h?⁻¹|a?(?:sin|cos|tan)h?|log|ln|sqrt|cbrt|abs|exp|mod|[Aa]ns|pi|π|e|M|P|C)|(ˣ√|⁻¹|[²³√∛+\-−×*÷\/^!%(),])/y;
+  const ALIAS={'*':'×','/':'÷','-':'−',pi:'π',ans:'Ans',sqrt:'√',cbrt:'∛'};
+  const fail=(m,p)=>{throw{m,p}};
+  const UNDEF='정의되지 않는 계산이에요',NEG='실수 범위를 벗어나는 계산이에요';
+  function lex(s){const t=[];RE.lastIndex=0;
+    while(RE.lastIndex<s.length){const p=RE.lastIndex,m=RE.exec(s);
+      if(!m)fail(`‘${[...s.slice(p)][0]}’ 부분을 읽을 수 없어요`,p);
+      if(m[1])t.push({n:parseFloat(m[1].replace('−','-')),p});
+      else{let k=m[2]||m[3];if(k){k=ALIAS[k]||k;if(k.endsWith('⁻¹')&&k!=='⁻¹')k='a'+k.slice(0,-2);t.push({k,p})}}}
+    return t}
+  const int=x=>{const r=Math.round(x);return Math.abs(x-r)<=1e-12*Math.max(1,Math.abs(r))?r:null};
+  // 이진 부동소수점 오차(0.1+0.2 등)를 유효숫자 15자리에서 정리
+  const add=(a,b)=>{const r=a+b,m=Math.max(Math.abs(a),Math.abs(b));if(!m||!isFinite(r))return r;
+    const d=14-Math.floor(Math.log10(m));return d>=0&&d<=100?+r.toFixed(d):r};
+  const div=(a,b,p)=>b===0?fail('0으로 나눌 수 없어요',p):a/b;
+  function root(n,a,p){if(n===0)fail(UNDEF,p);if(a===0)return n>0?0:fail('0으로 나눌 수 없어요',p);
+    const k=int(n);if(a<0&&(k===null||k%2===0))fail(NEG,p);
+    let r=Math.pow(Math.abs(a),1/n);const q=Math.round(r);if(k!==null&&Math.pow(q,k)===Math.abs(a))r=q;return a<0?-r:r}
+  function pow(a,b,p){if(a===0){if(b===0)fail(UNDEF,p);if(b<0)fail('0으로 나눌 수 없어요',p)}
+    if(a<0&&!Number.isInteger(b)){const k=int(1/b);return k!==null&&k%2?root(k,a,p):fail(NEG,p)}
+    return a===Math.E?Math.exp(b):Math.pow(a,b)}
+  function fact(x,p){const n=int(x);if(n===null||n<0)fail('팩토리얼은 0 이상의 정수만 계산해요',p);
+    if(n>170)return Infinity;let v=1;for(let i=2;i<=n;i++)v*=i;return v}
+  function comb(a,b,c,p){const n=int(a);let r=int(b);if(n===null||r===null||r<0||n<r)fail('순열·조합은 n ≥ r ≥ 0인 정수만 계산해요',p);
+    let v=1;if(c)r=Math.min(r,n-r);for(let i=1;i<=r&&isFinite(v);i++)v=c?v*(n-r+i)/i:v*(n-i+1);
+    return v<2**53?Math.round(v):v}
+  const Q={DEG:90,GRAD:100,RAD:Math.PI/2};
+  function trig(f,x,ang,p){const q=Q[ang];let s,c;
+    if(ang==='RAD'){s=Math.sin(x);c=Math.cos(x);if(Math.abs(x)>1){const e=4e-16*Math.abs(x);if(Math.abs(s)<e)s=0;if(Math.abs(c)<e)c=0}}
+    else{const t=x%(4*q),k=t/q;if(Number.isInteger(k)){const j=(k+4)%4;s=[0,1,0,-1][j];c=[1,0,-1,0][j]}
+      else{const r=k*Math.PI/2;s=Math.sin(r);c=Math.cos(r)}}
+    return f==='sin'?s:f==='cos'?c:c===0?fail('tan 값이 정의되지 않는 각도예요',p):s/c}
+  const FN=new Set('sin cos tan asin acos atan sinh cosh tanh asinh acosh atanh log ln abs exp'.split(' '));
+  function call(f,a,ang,p){const x=a[0];
+    if(a.length>(f==='log'?2:1))fail('쉼표는 log(밑, 값)에서만 써요',p);
+    if(f==='log'||f==='ln'){const y=a[a.length-1];if(y<=0)fail('로그의 값은 0보다 커야 해요',p);
+      if(a.length===2){if(x<=0||x===1)fail('로그의 밑은 1이 아닌 양수여야 해요',p);
+        const r=x===2?Math.log2(y):x===10?Math.log10(y):Math.log(y)/Math.log(x),k=Math.round(r);return Math.pow(x,k)===y?k:r}
+      return f==='ln'?Math.log(y):Math.log10(y)}
+    if(/^(sin|cos|tan)$/.test(f))return trig(f,x,ang,p);
+    const r=Math[f](x);if(isNaN(r)||(f==='atanh'&&Math.abs(x)===1))fail(`${f.slice(1)}⁻¹의 범위를 벗어난 값이에요`,p);
+    return /^a(sin|cos|tan)$/.test(f)?r/(Math.PI/2)*Q[ang]:r}
+  function run(src,{ang='DEG',ans=0,mem=0}={}){
+    const t=lex(src);let i=0;const end=src.length;
+    const is=k=>t[i]&&t[i].k===k,at=()=>t[i]?t[i].p:end,eat=k=>is(k)&&(i++,true);
+    const starts=()=>t[i]&&(FN.has(t[i].k)||['(','√','∛','π','e','Ans','M'].includes(t[i].k));
+    const expr=()=>{let v=term();for(;;){if(eat('+'))v=add(v,term());else if(eat('−'))v=add(v,-term());else return v}};
+    const term=()=>{let v=unary();for(;;){const p=at();
+      if(eat('×'))v*=unary();else if(eat('÷'))v=div(v,unary(),p);
+      else if(eat('mod')){const b=unary();if(b===0)fail('0으로 나눌 수 없어요',p);v=v-b*Math.floor(v/b)}
+      else if(starts())v*=nCr();
+      else if(t[i]&&t[i].n!==undefined)fail(t[i-1].k==='e'?'10의 거듭제곱은 대문자 E로 써 주세요 (예: 2E3)':'숫자 앞에 연산 기호가 필요해요',p);
+      else return v}};
+    const unary=()=>eat('−')?-unary():eat('+')?unary():nCr();
+    const signed=()=>eat('−')?-signed():eat('+')?signed():power();
+    const nCr=()=>{let v=power();for(;;){const p=at();
+      if(eat('P'))v=comb(v,power(),false,p);else if(eat('C'))v=comb(v,power(),true,p);
+      else if(eat('ˣ√'))v=root(v,signed(),p);else return v}};
+    const power=()=>{const v=post(),p=at();return eat('^')?pow(v,signed(),p):v};
+    const post=()=>{let v=prim();for(;;){const p=at();
+      if(eat('²'))v*=v;else if(eat('³'))v=v*v*v;else if(eat('⁻¹'))v=div(1,v,p);
+      else if(eat('!'))v=fact(v,p);else if(eat('%'))v/=100;else return v}};
+    const close=()=>{if(i<t.length&&!eat(')'))fail('괄호 안의 수식을 확인해 주세요',at())};
+    const prim=()=>{const x=t[i],p=at();if(!x)fail('수식이 아직 끝나지 않았어요',end);i++;
+      if(x.n!==undefined)return x.n;
+      if(x.k==='(' ){const v=expr();close();return v}
+      if(x.k==='π')return Math.PI;if(x.k==='e')return Math.E;if(x.k==='Ans')return ans;if(x.k==='M')return mem;
+      if(x.k==='√'){const v=power();return v<0?fail(NEG,p):Math.sqrt(v)}
+      if(x.k==='∛')return Math.cbrt(signed());
+      if(FN.has(x.k)){if(!eat('('))fail(`${x.k} 다음에는 괄호를 열어 주세요`,at());
+        const a=[expr()];while(eat(','))a.push(expr());close();return call(x.k,a,ang,p)}
+      fail('이 위치의 기호를 확인해 주세요',p)};
+    const v=expr();if(i<t.length)fail(is(')')?'여는 괄호가 부족해요':is(',')?'쉼표는 log(밑, 값)에서만 써요':'이 위치의 기호를 확인해 주세요',at());
+    if(isNaN(v))fail(UNDEF,end);if(!isFinite(v))fail('값이 너무 커서 표시할 수 없어요',end);return v===0?0:v}
+  // {m: 가수, x: 지수 또는 null}
+  function fmt(v,mode='NORM'){const a=Math.abs(v);
+    const tidy=s=>s.includes('.')?s.replace(/\.?0+$/,''):s;
+    if(mode==='NORM'&&(a===0||(a>=1e-6&&a<1e12))){const r=+v.toPrecision(12);if(Math.abs(r)<1e12){let d=String(r);if(/e/.test(d))d=tidy(r.toFixed(18));const[q,f]=d.split('.');
+        return{m:q.replace(/\B(?=(\d{3})+$)/g,',')+(f?'.'+f:''),x:null}}}
+    if(v===0)return{m:'0',x:0};
+    let[m,x]=v.toExponential(9).split('e');x=+x;
+    if(mode==='ENG'){const k=((x%3)+3)%3;m=(+m*10**k).toFixed(9-k);x-=k}
+    return{m:tidy(m),x}}
+  function frac(v){const a=Math.abs(v);if(!a||a>1e9)return null;let h=[0,1],k=[1,0],x=a;
+    for(let i=0;i<30;i++){const q=Math.floor(x);h=[h[1],q*h[1]+h[0]];k=[k[1],q*k[1]+k[0]];if(k[1]>99999)return null;
+      if(Math.abs(a-h[1]/k[1])<=1e-13*a)return k[1]===1?null:[v<0?-h[1]:h[1],k[1]];x=1/(x-q)}return null}
+  return{run,fmt,frac}})();
+/*END*/
+{
+const $=id=>document.getElementById(id),ex=$('ex'),out=$('out'),keys=$('keys');
+// [표시, SHIFT 표시, 동작, SHIFT 동작, 클래스, 읽기 이름]
+const K=[
+['SHIFT','','!shift','','sh'],['◀','','!left','','','커서 왼쪽'],['▶','','!right','','','커서 오른쪽'],['각도','','!ang','','','각도 단위 바꾸기'],['표기','','!fmt','','','표기법 바꾸기'],
+['hyp','','!hyp','','','쌍곡선 함수'],['sin','sin⁻¹','sin(','sin⁻¹('],['cos','cos⁻¹','cos(','cos⁻¹('],['tan','tan⁻¹','tan(','tan⁻¹('],['분수','','!frac','','','분수와 소수 전환'],
+['x²','x³','²','³'],['xʸ','ˣ√y','^','ˣ√'],['√','∛','√(','∛('],['log','10ˣ','log(','10^'],['ln','eˣ','ln(','e^'],
+['x⁻¹','x!','⁻¹','!'],['logₐb','|x|','log(◇,','abs('],['(','','(',''],[')','',')',''],[',','mod',',','mod'],
+['M+','M−','!m+','!m-'],['MR','MC','M','!mc'],['π','e','π','e'],['nCr','nPr','C','P'],['%','','%',''],
+['7','','7','','num'],['8','','8','','num'],['9','','9','','num'],['DEL','','!del','','num red','한 칸 지우기'],['AC','','!ac','','num red','전체 지우기'],
+['4','','4','','num'],['5','','5','','num'],['6','','6','','num'],['×','','×','','num op','곱하기'],['÷','','÷','','num op','나누기'],
+['1','','1','','num'],['2','','2','','num'],['3','','3','','num'],['+','','+','','num op','더하기'],['−','','−','','num op','빼기'],
+['0','','0','','num'],['.','','.','','num','소수점'],['×10ˣ','','!exp','','num k','10의 거듭제곱'],['Ans','','Ans','','num k','직전 결과'],['=','','!eq','','num red eq','계산']];
+keys.innerHTML=K.map(([a,b,c,d,e='',l],i)=>`<button type="button" id="k${i}" data-a="${c}" data-b="${d}" class="${e}${b?' two':''}"${l?` aria-label="${l}"`:''}${c==='!shift'||c==='!hyp'?' aria-pressed="false"':''}>${b?`<small>${b}</small>`:''}<span>${a}</span></button>`).join('');
+document.querySelectorAll('.k').forEach(b=>b.style.fontSize='16px');
+
+const KEY='scicalc-v1',FM={NORM:'일반',SCI:'과학',ENG:'공학'},CYC={ang:['DEG','RAD','GRAD'],fmt:['NORM','SCI','ENG']};
+let S={ang:'DEG',fmt:'NORM',ans:0,mem:0,hist:[],src:''};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+let shift=false,hyp=false,done=false,val=null,asFrac=false,busy=false;
+const save=()=>{S.src=ex.value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const neg=s=>String(s).replace('-','−');
+const lit=n=>{const s=String(+n.toPrecision(15)).replace('e+','E').replace('e-','E−').replace('-','−');return n<0?`(${s})`:s};
+const html=v=>{const f=Engine.fmt(v,S.fmt);return neg(f.m)+(f.x===null?'':`×10<sup>${neg(f.x)}</sup>`)};
+const calc=()=>Engine.run(ex.value,S);
+
+function show(v,pre){val=v;out.className=pre?'pre':'';const q=asFrac&&Engine.frac(v);
+  out.innerHTML=q?`<span>${neg(q[0])}/${q[1]}</span>`:`<span>${html(v).replace('<sup>','</span><sup>')}`+(html(v).includes('<sup>')?'':'</span>');
+  out.style.fontSize='';const w=out.scrollWidth,c=out.clientWidth;if(w>c)out.style.fontSize=Math.floor(40*c/w)-1+'px';
+  let n=0;while(out.scrollWidth>out.clientWidth&&n++<12)out.style.fontSize=parseFloat(out.style.fontSize)-1+'px'}
+function msg(t){out.className='msg';out.style.fontSize='';out.textContent=t}
+function status(){$('s-shift').classList.toggle('on',shift);$('s-hyp').classList.toggle('on',hyp);$('s-m').classList.toggle('on',S.mem!==0);
+  $('s-ang').textContent=S.ang;$('s-fmt').textContent=FM[S.fmt];$('calc').classList.toggle('shift',shift);
+  keys.querySelector('.sh').setAttribute('aria-pressed',shift);keys.querySelector('[data-a="!hyp"]').setAttribute('aria-pressed',hyp)}
+function preview(){if(!ex.value.trim()){show(0);val=null;return}
+  try{show(calc(),true)}catch(e){val=null;out.className='';out.textContent=''}}
+function edit(t){busy=true;ex.focus({preventScroll:true});let ok=false;
+  try{ok=document.execCommand(t===''?'delete':'insertText',false,t)}catch(e){}
+  if(!ok)ex.setRangeText(t,ex.selectionStart,ex.selectionEnd,'end');
+  busy=false;changed()}
+function changed(){done=false;asFrac=false;preview();save()}
+function setAll(t){ex.focus({preventScroll:true});ex.select();if(ex.value||t)edit(t);else changed()}
+function ins(t){
+  if(done){done=false;const cont=/^([+−×÷^²³!%PC]|⁻¹|ˣ√|mod)/.test(t);ex.focus({preventScroll:true});ex.select();if(cont)t='Ans'+t}
+  const hole=t.indexOf('◇');edit(t.replace('◇',''));
+  if(hole>=0){const p=ex.selectionStart-(t.length-1-hole);ex.setSelectionRange(p,p)}}
+const TOK=/(?:(?:a?(?:sin|cos|tan)h?(?:⁻¹)?|log|ln|abs|exp|sqrt|cbrt|√|∛)\(|Ans|mod|ˣ√|⁻¹|[\s\S])$/;
+const NEXT=/^(?:(?:a?(?:sin|cos|tan)h?(?:⁻¹)?|log|ln|abs|exp|sqrt|cbrt|√|∛)\(|Ans|mod|ˣ√|⁻¹|[\s\S])/;
+function del(){done=false;const a=ex.selectionStart,b=ex.selectionEnd;
+  if(a===b){const m=ex.value.slice(0,a).match(TOK);if(!m)return;ex.focus({preventScroll:true});ex.setSelectionRange(a-m[0].length,a)}edit('')}
+function move(d){done=false;ex.focus({preventScroll:true});const a=ex.selectionStart,m=d<0?ex.value.slice(0,a).match(TOK):ex.value.slice(a).match(NEXT);
+  const p=a+d*(m?m[0].length:0);ex.setSelectionRange(p,p);
+  const c=document.createElement('canvas').getContext('2d');c.font=getComputedStyle(ex).font;const x=c.measureText(ex.value.slice(0,p)).width;
+  if(x<ex.scrollLeft)ex.scrollLeft=x-20;else if(x>ex.scrollLeft+ex.clientWidth-4)ex.scrollLeft=x-ex.clientWidth+20}
+function fail(e){if(!e||!e.m)throw e;msg(e.m);val=null;done=false;ex.focus({preventScroll:true});ex.setSelectionRange(e.p,e.p)}
+function equal(){if(!ex.value.trim())return false;
+  try{const v=calc();asFrac=false;S.hist.unshift({e:ex.value,v,a:S.ans,m:S.mem,g:S.ang});S.hist=S.hist.slice(0,50);S.ans=v;
+    show(v);done=true;save();hist();return true}catch(e){fail(e);return false}}
+function cmd(c){
+  if(c==='!left')move(-1);else if(c==='!right')move(1);else if(c==='!del')del();
+  else if(c==='!ac')setAll('');else if(c==='!eq')equal();
+  else if(c==='!exp'){const p=ex.selectionStart;ins(!done&&/(^|[^\dE.])(\d+\.?\d*|\.\d+)$/.test(ex.value.slice(0,p))?'E':done?'×10^':/[π)e²³!%sM]$/.test(ex.value.slice(0,p))?'×10^':'10^')}
+  else if(c==='!ang'||c==='!fmt'){const k=c.slice(1),l=CYC[k];S[k]=l[(l.indexOf(S[k])+1)%3];asFrac=false;save();
+    if(k==='fmt'&&val!==null)show(val,!done);else if(k==='ang'){done=false;preview()}hist()}
+  else if(c==='!frac'){if(val===null)return;if(!asFrac&&!Engine.frac(val)){const v=val,d=done;msg(Number.isInteger(v)?'정수라서 분수로 바꿀 필요가 없어요':'간단한 분수로 나타낼 수 없는 값이에요');val=v;done=d;return}asFrac=!asFrac;show(val,!done)}
+  else if(c==='!m+'||c==='!m-'){if(done||equal()){S.mem=Engine.run(c==='!m+'?'M+Ans':'M−Ans',S);save()}}
+  else if(c==='!mc'){S.mem=0;save();if(!done)preview()}}
+function press(b){let a=b.dataset.a;
+  if(a==='!shift'){shift=!shift;status();return}
+  if(a==='!hyp'){hyp=!hyp;status();return}
+  if(shift&&b.dataset.b)a=b.dataset.b;
+  if(hyp&&/^(sin|cos|tan)/.test(a))a=a.slice(0,3)+'h'+a.slice(3);
+  shift=false;if(!/^!(ang|fmt)/.test(a))hyp=false;
+  a[0]==='!'&&a.length>1?cmd(a):ins(a);status()}
+
+keys.addEventListener('pointerdown',e=>e.preventDefault());
+keys.addEventListener('mousedown',e=>e.preventDefault());
+keys.addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b)});
+const MAP={'*':'×','/':'÷','-':'−'};
+const flash=a=>{const b=[...keys.children].find(b=>b.dataset.a===a);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),90)}};
+ex.addEventListener('beforeinput',e=>{if(busy||e.isComposing||e.inputType!=='insertText'||!e.data)return;
+  e.preventDefault();if(e.data==='='){equal();return}const t=[...e.data].map(c=>MAP[c]||c).join('');flash(t);ins(t)});
+ex.addEventListener('input',()=>{if(!busy)changed()});
+ex.addEventListener('pointerdown',()=>{done=false});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+  const onBtn=e.target.closest&&e.target.closest('button');
+  if(e.key==='Escape'){e.preventDefault();flash('!ac');setAll('');return}
+  if(e.key==='Enter'&&!onBtn){e.preventDefault();flash('!eq');equal();return}
+  if(e.key==='Backspace'){e.preventDefault();flash('!del');del();return}
+  if(/^(Arrow(Left|Right)|Home|End)$/.test(e.key))done=false;
+  if(e.key.length===1&&e.key!==' '&&e.target!==ex)ex.focus({preventScroll:true})});
+$('copy').addEventListener('click',async()=>{if(val===null)return;const b=$('copy');
+  try{await navigator.clipboard.writeText(String(+val.toPrecision(15)));b.textContent='복사됨'}catch(e){b.textContent='복사 실패'}setTimeout(()=>b.textContent='복사',1200)});
+
+const SAMPLE=['√(3²+4²)','2sin(30)+cos(60)','log(2,1024)','10C3÷5!'];
+function hist(){const h=S.hist,L=$('hist');$('clr').hidden=!h.length;
+  $('hint').textContent=h.length?'수식을 누르면 다시 불러오고, 결과를 누르면 지금 수식에 넣습니다.':'예제입니다. 누르면 화면에 들어가고, 계산하면 여기에 기록이 쌓입니다.';
+  L.innerHTML=h.length?h.map((x,i)=>`<div class="row"><button type="button" class="e" data-i="${i}"></button><button type="button" class="r" data-r="${i}">${html(x.v)}</button></div>`).join(''):SAMPLE.map(x=>`<div class="row"><button type="button" class="e" data-x="${x}">${x}</button></div>`).join('');
+  L.querySelectorAll('[data-i]').forEach(b=>b.textContent=h[b.dataset.i].e)}
+// 값을 넣을 때 앞이 숫자면 ×를 붙여 자릿수가 이어지지 않게 함
+function insVal(t){if(!done&&/[\d.πeM)²³!%s¹]$/.test(ex.value.slice(0,ex.selectionStart)))t='×'+t;if(done){ex.focus({preventScroll:true});ex.select();done=false}edit(t)}
+$('hist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.x)setAll(d.x);else if(d.r)insVal(lit(S.hist[d.r].v));
+  else{const h=S.hist[d.i];S.ang=h.g;setAll(h.e.replace(/[Aa]ns/g,lit(h.a)).replace(/M/g,lit(h.m)));status()}});
+$('clr').addEventListener('click',()=>{S.hist=[];save();hist()});
+const CON=[['c','빛의 속력','299792458','m/s'],['g','표준 중력가속도','9.80665','m/s²'],['G','중력 상수','6.6743E−11','N·m²/kg²'],['h','플랑크 상수','6.62607015E−34','J·s'],['ħ','환산 플랑크 상수','1.054571817E−34','J·s'],['e','기본 전하','1.602176634E−19','C'],['k','볼츠만 상수','1.380649E−23','J/K'],['Nₐ','아보가드로 수','6.02214076E23','/mol'],['R','기체 상수','8.314462618','J/(mol·K)'],['F','패러데이 상수','96485.33212','C/mol'],['ε₀','진공 유전율','8.8541878188E−12','F/m'],['μ₀','진공 투자율','1.25663706127E−6','N/A²'],['σ','슈테판-볼츠만 상수','5.670374419E−8','W/(m²·K⁴)'],['mₑ','전자 질량','9.1093837139E−31','kg'],['mₚ','양성자 질량','1.67262192595E−27','kg'],['atm','표준 대기압','101325','Pa']];
+$('con').innerHTML=CON.map(([a,b,c,d],i)=>`<div class="row"><button type="button" data-c="${i}"><b>${a}</b><span>${b}</span><span>${c}<br>${d}</span></button></div>`).join('');
+$('con').addEventListener('click',e=>{const b=e.target.closest('button');if(b)insVal(CON[b.dataset.c][2])});
+
+ex.value=S.src||'';status();hist();preview();
+if(matchMedia('(hover:hover)').matches)ex.focus({preventScroll:true});
+}
+</script>
+</body>
+</html>

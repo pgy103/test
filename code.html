@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="ko" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서지훈 — 프로덕트 디자이너</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'wash-peach': '#FBECE3',
+        'wash-blush': '#F8E5E5',
+        'wash-lilac': '#ECE7F5',
+        'wash-cream': '#FAF5EB',
+        'hairline': '#E4DCD6',
+        'light-primary': '#181614',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D2A28',
+        'light-on-primary-container': '#96918E',
+        'light-secondary': '#615E5C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7E1DF',
+        'light-on-secondary-container': '#676462',
+        'light-tertiary': '#151618',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#2A2A2C',
+        'light-on-tertiary-container': '#929193',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F7',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FDF8F7',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FDF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E6E1E0',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#ECE0D9',
+        'light-on-surface-variant': '#4C4540',
+        'light-outline': '#7E756F',
+        'light-outline-variant': '#CFC4BD',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#CCC5C2',
+        'dark-primary': '#CCC5C2',
+        'dark-on-primary': '#33302E',
+        'dark-primary-container': '#2D2A28',
+        'dark-on-primary-container': '#96918E',
+        'dark-secondary': '#CAC5C4',
+        'dark-on-secondary': '#32302F',
+        'dark-secondary-container': '#494645',
+        'dark-on-secondary-container': '#B9B4B2',
+        'dark-tertiary': '#C8C6C8',
+        'dark-on-tertiary': '#303032',
+        'dark-tertiary-container': '#2A2A2C',
+        'dark-on-tertiary-container': '#929193',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E6E1E0',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3938',
+        'dark-surface-container-lowest': '#0F0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A29',
+        'dark-surface-container-highest': '#363434',
+        'dark-on-surface': '#E6E1E0',
+        'dark-surface-variant': '#4C4540',
+        'dark-on-surface-variant': '#CFC4BD',
+        'dark-outline': '#988F89',
+        'dark-outline-variant': '#4C4540',
+        'dark-inverse-surface': '#E6E1E0',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#625D5B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Gilda Display"', 'sans-serif'],
+        'headline': ['"Gilda Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .pastel-dawn-wash {
+      background:
+        radial-gradient(65% 55% at 18% 12%, #FBECE3 0%, rgba(251, 236, 227, 0) 70%),
+        radial-gradient(60% 50% at 82% 18%, #ECE7F5 0%, rgba(236, 231, 245, 0) 72%),
+        radial-gradient(55% 45% at 50% 42%, #F8E5E5 0%, rgba(248, 229, 229, 0) 75%),
+        linear-gradient(180deg, #FAF5EB 0%, #FDF8F7 100%);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-surface-variant selection:text-light-on-surface">
+  <div class="relative min-h-[1024px] overflow-x-clip bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Fold-crossing pastel wash layer -->
+    <div class="pastel-dawn-wash pointer-events-none absolute inset-x-0 top-0 h-[760px]" aria-hidden="true"></div>
+
+    <!-- Top Navigation -->
+    <header class="relative z-10 mx-auto max-w-6xl px-gutter-lg md:px-page-margin pt-gutter-xl pb-gutter-lg">
+      <nav class="flex flex-wrap items-center justify-between gap-gutter-md" aria-label="주 메뉴">
+        <a href="#intro" class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">
+          서지훈 · Jihoon Seo
+        </a>
+        <div class="flex flex-wrap items-center gap-gutter-lg md:gap-gutter-xl">
+          <a href="#intro" class="font-label text-label-lg text-light-secondary transition-colors duration-state-change ease-state-change hover:text-light-on-surface" data-design-text-token="label-lg">소개</a>
+          <a href="#archive" class="font-label text-label-lg text-light-secondary transition-colors duration-state-change ease-state-change hover:text-light-on-surface" data-design-text-token="label-lg">아카이브</a>
+          <a href="#workspace" class="font-label text-label-lg text-light-secondary transition-colors duration-state-change ease-state-change hover:text-light-on-surface" data-design-text-token="label-lg">작업 방식</a>
+          <a href="#contact" class="font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change hover:text-light-secondary" data-design-text-token="label-lg">연락하기</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-6xl px-gutter-lg md:px-page-margin">
+      <!-- 1:1 Featured Intro -->
+      <section id="intro" class="grid grid-cols-1 md:grid-cols-12 items-start gap-gutter-xl md:gap-section pt-gutter-lg pb-section">
+        <!-- Left Square Portrait Plate -->
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="aspect-square w-full overflow-hidden rounded-none bg-wash-cream">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzTVX3RUFfoXDLdJWOh6hAOm2esl07MG5aPH75WSuLhF9GV9BcuBPLj3CfTqxpk70EX_Hu_FlRuU7dmDoGtVia0oAjBnfeeja4PhHlyc8D-aS04XOQC-2MhizpaEcX6kmXrRUVNtkGLtlkLbXrQ2usPJFaVbHvekGydurGoeVcs_DNNzXqOvd5jodZLJCTtlufjRBc9fYeUFOF7kBNd0x9kztEVWsRJuVZfspYjodV7zQ2mMmW_hwBpA" alt="스튜디오에서 자연광을 받으며 서 있는 프로덕트 디자이너 서지훈의 인물 사진" class="h-full w-full object-cover">
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">SEOUL, KR · PRODUCT DESIGNER</span>
+            <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">4+ YEARS</span>
+          </div>
+        </div>
+
+        <!-- Right Headline, Snapshot & Primary Pill Action -->
+        <div class="md:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              조용한 리듬으로<br>제품을 빚는<br>서지훈입니다
+            </h1>
+            <p class="font-body text-body-lg text-light-secondary max-w-prose text-balance" data-design-text-token="body-lg">
+              복잡한 금융과 생산성 도구의 흐름을 차분하고 명료한 화면으로 정리합니다. 작은 팀이 오래 신뢰할 수 있는 디자인 시스템과 실용적인 인터페이스를 만듭니다.
+            </p>
+          </div>
+
+          <!-- 4 Hairline-Ruled Snapshot Rows -->
+          <div class="border-t border-hairline">
+            <div class="grid grid-cols-12 items-center gap-gutter-md border-b border-hairline py-gutter-sm">
+              <span class="col-span-4 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">현재 역할</span>
+              <span class="col-span-8 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">모노파이낸스 · 리드 프로덕트 디자이너</span>
+            </div>
+            <div class="grid grid-cols-12 items-center gap-gutter-md border-b border-hairline py-gutter-sm">
+              <span class="col-span-4 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">핵심 역량</span>
+              <span class="col-span-8 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">프로덕트 구조 설계, 디자인 시스템, UX 라이팅</span>
+            </div>
+            <div class="grid grid-cols-12 items-center gap-gutter-md border-b border-hairline py-gutter-sm">
+              <span class="col-span-4 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">주요 도메인</span>
+              <span class="col-span-8 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">개인 자산관리 핀테크, B2B 워크스페이스</span>
+            </div>
+            <div class="grid grid-cols-12 items-center gap-gutter-md border-b border-hairline py-gutter-sm">
+              <span class="col-span-4 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">협업 상태</span>
+              <span class="col-span-8 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">2026년 1분기 디자인 자문 및 사이드 프로젝트 가능</span>
+            </div>
+          </div>
+
+          <!-- Primary Pill CTA & Secondary Action -->
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="copy-email-hero" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="copyEmail(&#39;copy-email-hero-label&#39;)" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span id="copy-email-hero-label" class="font-label text-label-lg" data-design-text-token="label-lg">이메일 복사하기</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#archive" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">주요 작업 보기</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Rail & Hairline-Ruled Career / Project Index -->
+      <section id="archive" class="py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              경력과 프로젝트 아카이브
+            </h2>
+            <p class="font-body text-body-md text-light-secondary" data-design-text-token="body-md">
+              2021년부터 참여한 프로덕트 디자인, 경력 이력, 그리고 팀과 나눈 기록입니다.
+            </p>
+          </div>
+          <span id="archive-count" class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">총 8건 표시 중</span>
+        </div>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="아카이브 분류" class="flex flex-wrap items-center gap-gutter-sm border-b border-hairline pb-gutter-md">
+            <button role="tab" id="tab-all" aria-selected="true" data-filter="all" tabindex="0" class="archive-tab rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">전체</span>
+            </button>
+            <button role="tab" id="tab-project" aria-selected="false" data-filter="project" tabindex="-1" class="archive-tab rounded-full bg-transparent text-light-secondary px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">프로젝트</span>
+            </button>
+            <button role="tab" id="tab-career" aria-selected="false" data-filter="career" tabindex="-1" class="archive-tab rounded-full bg-transparent text-light-secondary px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">경력</span>
+            </button>
+            <button role="tab" id="tab-note" aria-selected="false" data-filter="note" tabindex="-1" class="archive-tab rounded-full bg-transparent text-light-secondary px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">노트</span>
+            </button>
+          </div>
+
+          <!-- Hairline-Ruled Rows -->
+          <div id="archive-list" role="tabpanel" aria-labelledby="tab-all" class="divide-y divide-hairline border-b border-hairline">
+            <!-- Row 1 -->
+            <div class="archive-row group py-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/60 px-gutter-sm -mx-gutter-sm" data-category="career">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-baseline gap-gutter-sm md:gap-gutter-md">
+                <span class="md:col-span-2 font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2024.06 — 현재</span>
+                <h3 class="md:col-span-4 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">모노파이낸스 (Mono Finance)</h3>
+                <span class="md:col-span-3 font-body text-body-md text-light-secondary" data-design-text-token="body-md">Lead Product Designer</span>
+                <div class="md:col-span-3 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">자산 조회 리텐션 28% 개선</span>
+                  <button type="button" onclick="toggleDetail(this)" aria-expanded="false" class="font-label text-label-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="label-md">요약</button>
+                </div>
+              </div>
+              <p class="row-detail mt-gutter-sm md:ml-[16.666%] max-w-prose font-body text-body-md text-light-secondary" hidden data-design-text-token="body-md">
+                사회초년생을 위한 월간 현금흐름 요약 화면과 자동 저축 규칙 설정 플로우를 총괄 설계했습니다.
+              </p>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="archive-row group py-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/60 px-gutter-sm -mx-gutter-sm" data-category="project">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-baseline gap-gutter-sm md:gap-gutter-md">
+                <span class="md:col-span-2 font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2025.03</span>
+                <h3 class="md:col-span-4 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">모노 계좌 온보딩 및 목표 저축</h3>
+                <span class="md:col-span-3 font-body text-body-md text-light-secondary" data-design-text-token="body-md">프로젝트 · UX/UI 리드</span>
+                <div class="md:col-span-3 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">가입 이탈률 34% 감소</span>
+                  <button type="button" onclick="toggleDetail(this)" aria-expanded="false" class="font-label text-label-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="label-md">요약</button>
+                </div>
+              </div>
+              <p class="row-detail mt-gutter-sm md:ml-[16.666%] max-w-prose font-body text-body-md text-light-secondary" hidden data-design-text-token="body-md">
+                7단계였던 본인인증과 약관 동의 과정을 3단계 대화형 입력으로 통합해 첫 계좌 개설 완료율을 높였습니다.
+              </p>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="archive-row group py-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/60 px-gutter-sm -mx-gutter-sm" data-category="project">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-baseline gap-gutter-sm md:gap-gutter-md">
+                <span class="md:col-span-2 font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2024.10</span>
+                <h3 class="md:col-span-4 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">페이퍼리스 정산 워크스페이스</h3>
+                <span class="md:col-span-3 font-body text-body-md text-light-secondary" data-design-text-token="body-md">프로젝트 · 디자인 시스템</span>
+                <div class="md:col-span-3 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">개발 핸드오프 시간 40% 단축</span>
+                  <button type="button" onclick="toggleDetail(this)" aria-expanded="false" class="font-label text-label-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="label-md">요약</button>
+                </div>
+              </div>
+              <p class="row-detail mt-gutter-sm md:ml-[16.666%] max-w-prose font-body text-body-md text-light-secondary" hidden data-design-text-token="body-md">
+                세금계산서와 정산 내역을 한 화면에서 대조하는 B2B 테이블 패턴과 28종의 공용 토큰을 구축했습니다.
+              </p>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="archive-row group py-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/60 px-gutter-sm -mx-gutter-sm" data-category="career">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-baseline gap-gutter-sm md:gap-gutter-md">
+                <span class="md:col-span-2 font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2022.04 — 2024.05</span>
+                <h3 class="md:col-span-4 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">클라우드노트 (CloudNote)</h3>
+                <span class="md:col-span-3 font-body text-body-md text-light-secondary" data-design-text-token="body-md">Product Designer</span>
+                <div class="md:col-span-3 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">유료 팀 플랜 전환율 19% 상승</span>
+                  <button type="button" onclick="toggleDetail(this)" aria-expanded="false" class="font-label text-label-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="label-md">요약</button>
+                </div>
+              </div>
+              <p class="row-detail mt-gutter-sm md:ml-[16.666%] max-w-prose font-body text-body-md text-light-secondary" hidden data-design-text-token="body-md">
+                문서 협업 에디터의 키보드 중심 탐색과 실시간 댓글 스레드 경험을 모바일·데스크톱 양쪽에서 다듬었습니다.
+              </p>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="archive-row group py-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/60 px-gutter-sm -mx-gutter-sm" data-category="project">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-baseline gap-gutter-sm md:gap-gutter-md">
+                <span class="md:col-span-2 font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2023.08</span>
+                <h3 class="md:col-span-4 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">오전 8시 · 인디 메이커 데일리 로그</h3>
+                <span class="md:col-span-3 font-body text-body-md text-light-secondary" data-design-text-token="body-md">사이드 프로젝트 · 기획/디자인</span>
+                <div class="md:col-span-3 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">주간 활성 기록자 1,800명</span>
+                  <button type="button" onclick="toggleDetail(this)" aria-expanded="false" class="font-label text-label-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="label-md">요약</button>
+                </div>
+              </div>
+              <p class="row-detail mt-gutter-sm md:ml-[16.666%] max-w-prose font-body text-body-md text-light-secondary" hidden data-design-text-token="body-md">
+                하루 세 줄로 작업 회고를 남기는 웹 앱으로, 불필요한 배지나 알림 없이 조용한 글쓰기 리듬을 실험했습니다.
+              </p>
+            </div>
+
+            <!-- Row 6 -->
+            <div class="archive-row group py-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/60 px-gutter-sm -mx-gutter-sm" data-category="career">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-baseline gap-gutter-sm md:gap-gutter-md">
+                <span class="md:col-span-2 font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2021.02 — 2022.03</span>
+                <h3 class="md:col-span-4 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">스튜디오 선 (Studio Sun)</h3>
+                <span class="md:col-span-3 font-body text-body-md text-light-secondary" data-design-text-token="body-md">UI/UX Designer</span>
+                <div class="md:col-span-3 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">브랜드 웹 6건 론칭</span>
+                  <button type="button" onclick="toggleDetail(this)" aria-expanded="false" class="font-label text-label-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="label-md">요약</button>
+                </div>
+              </div>
+              <p class="row-detail mt-gutter-sm md:ml-[16.666%] max-w-prose font-body text-body-md text-light-secondary" hidden data-design-text-token="body-md">
+                독립 출판사와 라이프스타일 브랜드의 커머스 및 아카이브 웹사이트 타이포그래피와 반응형 그리드를 담당했습니다.
+              </p>
+            </div>
+
+            <!-- Row 7 -->
+            <div class="archive-row group py-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/60 px-gutter-sm -mx-gutter-sm" data-category="note">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-baseline gap-gutter-sm md:gap-gutter-md">
+                <span class="md:col-span-2 font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2025.09</span>
+                <h3 class="md:col-span-4 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">작은 팀을 위한 토큰 네이밍 노트</h3>
+                <span class="md:col-span-3 font-body text-body-md text-light-secondary" data-design-text-token="body-md">노트 · 디자인 시스템</span>
+                <div class="md:col-span-3 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">읽는 시간 6분</span>
+                  <button type="button" onclick="toggleDetail(this)" aria-expanded="false" class="font-label text-label-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="label-md">요약</button>
+                </div>
+              </div>
+              <p class="row-detail mt-gutter-sm md:ml-[16.666%] max-w-prose font-body text-body-md text-light-secondary" hidden data-design-text-token="body-md">
+                초기 스타트업에서 과도한 추상화를 피하고 개발자와 같은 언어로 색상·여백 토큰을 합의한 경험을 기록했습니다.
+              </p>
+            </div>
+
+            <!-- Row 8 -->
+            <div class="archive-row group py-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/60 px-gutter-sm -mx-gutter-sm" data-category="note">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-baseline gap-gutter-sm md:gap-gutter-md">
+                <span class="md:col-span-2 font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2024.12</span>
+                <h3 class="md:col-span-4 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">숫자가 많은 화면의 여백 설계</h3>
+                <span class="md:col-span-3 font-body text-body-md text-light-secondary" data-design-text-token="body-md">노트 · 핀테크 UX</span>
+                <div class="md:col-span-3 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">읽는 시간 5분</span>
+                  <button type="button" onclick="toggleDetail(this)" aria-expanded="false" class="font-label text-label-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="label-md">요약</button>
+                </div>
+              </div>
+              <p class="row-detail mt-gutter-sm md:ml-[16.666%] max-w-prose font-body text-body-md text-light-secondary" hidden data-design-text-token="body-md">
+                박스 테두리와 그림자 대신 행 간격과 헤어라인만으로 금융 테이블의 시선 흐름을 정리하는 실무 원칙을 다룹니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workspace Principles & Contact Section (1:3 Editorial Plate + Summary) -->
+      <section id="workspace" class="py-section border-t border-hairline">
+        <div class="grid grid-cols-1 md:grid-cols-12 items-start gap-gutter-xl md:gap-section">
+          <!-- Left 3:2 Editorial Studio Plate -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <div class="aspect-[3/2] w-full overflow-hidden rounded-none bg-wash-cream">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBny9J5MNktTFtQb-Z09-f_WaCiRJMxNuZIVQXwhDlVZurMU19N7N0olZGQDy0BgDzJzm1iAkX6_dp2uouE2W2kGnF3amy8pBh0sEBWQiFxjgcPL2rBKU8hMq6cjNeWWQFEzUJhO4rdn2bQZlHH-e0y7rOMBuD2Zi-rA0743pV089Aks1_zPQA1hZSpx1FZe5o_QzuqYuEP6Tm8EwJ-DuscH3RDjLXW3WyBJ5hvBCfb28af2nO--MRDTas" alt="아침 빛이 드는 원목 책상 위에 놓인 스케치북과 노트북" class="h-full w-full object-cover">
+            </div>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">작업실 · 연희동, 서울</span>
+          </div>
+
+          <!-- Right Philosophy & Contact Links -->
+          <div id="contact" class="md:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                함께 만들 이야기를<br>기다립니다
+              </h2>
+              <p class="font-body text-body-lg text-light-secondary max-w-prose text-pretty" data-design-text-token="body-lg">
+                새로운 프로덕트의 첫 화면을 고민하거나 기존 디자인 시스템을 정돈하고 싶을 때 편하게 연락 주세요. 24시간 내에 답장드립니다.
+              </p>
+            </div>
+
+            <div class="border-t border-hairline">
+              <div class="grid grid-cols-12 items-center gap-gutter-md border-b border-hairline py-gutter-md">
+                <span class="col-span-4 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">이메일</span>
+                <div class="col-span-8 flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <a href="mailto:jihoon.seo@studio-calm.kr" class="font-body text-body-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="body-md">jihoon.seo@studio-calm.kr</a>
+                  <button type="button" onclick="copyEmail(&#39;copy-email-footer-label&#39;)" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+                    <span id="copy-email-footer-label" data-design-text-token="label-md">주소 복사</span>
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-gutter-md border-b border-hairline py-gutter-md">
+                <span class="col-span-4 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">커리어 &amp; 코드</span>
+                <div class="col-span-8 flex flex-wrap items-center gap-gutter-lg">
+                  <a href="#contact" class="font-body text-body-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="body-md">LinkedIn</a>
+                  <a href="#contact" class="font-body text-body-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="body-md">GitHub</a>
+                  <a href="#contact" class="font-body text-body-md text-light-on-surface underline underline-offset-4 hover:text-light-secondary" data-design-text-token="body-md">Read.cv</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 mx-auto max-w-6xl px-gutter-lg md:px-page-margin py-gutter-xl border-t border-hairline">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">© 2026 서지훈 · Jihoon Seo</span>
+        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">마지막 업데이트 · 2026.12</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.archive-tab');
+      const rows = document.querySelectorAll('.archive-row');
+      const countEl = document.getElementById('archive-count');
+
+      function applyFilter(filter) {
+        let visibleCount = 0;
+        rows.forEach((row) => {
+          const match = filter === 'all' || row.dataset.category === filter;
+          row.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+        if (countEl) {
+          countEl.textContent = `총 ${visibleCount}건 표시 중`;
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('bg-light-primary', 'text-light-on-primary');
+            t.classList.add('bg-transparent', 'text-light-secondary');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('bg-transparent', 'text-light-secondary');
+          tab.classList.add('bg-light-primary', 'text-light-on-primary');
+          applyFilter(tab.dataset.filter || 'all');
+        });
+      });
+    })();
+
+    function toggleDetail(btn) {
+      const row = btn.closest('.archive-row');
+      if (!row) return;
+      const detail = row.querySelector('.row-detail');
+      if (!detail) return;
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      detail.hidden = isExpanded;
+      btn.textContent = isExpanded ? '요약' : '닫기';
+    }
+
+    function copyEmail(labelId) {
+      const email = 'jihoon.seo@studio-calm.kr';
+      const labelEl = document.getElementById(labelId);
+      const original = labelEl ? labelEl.textContent : '';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email);
+        }
+      } catch (e) {
+        // Clipboard API may be restricted in sandboxed previews
+      }
+      if (labelEl) {
+        labelEl.textContent = '복사되었습니다';
+        setTimeout(() => {
+          labelEl.textContent = original;
+        }, 1800);
+      }
+    }
+  </script>
+
+
+</body></html>

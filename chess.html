@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>체스</title>
+<meta name="claude:search" content="컴퓨터와 두는 체스 게임. 쉬움·보통·어려움 난이도와 백·흑을 고르고, 말을 누르면 갈 수 있는 칸이 점으로 표시된다. 캐슬링, 앙파상, 승진, 체크메이트와 무승부 규칙을 지원하며 재시작과 무르기, 기보가 있다. 짙은 와인색 테이블 위 메이플과 월넛 나무 체스판.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b161b;--panel:#3b2127;--line:#55323a;--ink:#f6ece4;--mut:#c9aeb2;--acc:#3fe0bd;--light:#ecd3a8;--dark:#9b6440}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 30% 0%,#3d1f26 0%,var(--bg) 60%);background-color:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(14px,3vw,32px) 16px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(16px,3vw,32px);align-items:start}
+h1{font:400 clamp(32px,5vw,44px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.frame{width:min(100%,680px,calc(100dvh - 150px));min-width:280px;background:linear-gradient(145deg,#6b3f26,#4a2a19);padding:clamp(8px,1.6vw,16px);border-radius:14px;box-shadow:0 30px 60px -25px #000c,inset 0 1px 0 #8a5634;position:relative}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;container-type:inline-size;border-radius:4px;overflow:hidden;position:relative;box-shadow:0 0 0 2px #2a170d}
+.sq{position:relative;border:0;padding:0;margin:0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;color:inherit;background:var(--light)}
+.sq.d{background:var(--dark)}
+.sq.last::before{content:"";position:absolute;inset:0;background:#ffe36a59}
+.sq.sel::before{content:"";position:absolute;inset:0;background:#ffd84099}
+.sq.chk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ff2d2dcc 0%,#ff2d2d66 45%,transparent 75%)}
+.sq:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;z-index:2}
+.pc{position:relative;font-size:10.2cqw;line-height:1;font-family:"Apple Symbols","Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",serif;pointer-events:none;transform:translateY(-3%)}
+.pc.w{color:#fffaf0;text-shadow:1px 0 #2a1a10,-1px 0 #2a1a10,0 1px #2a1a10,0 -1px #2a1a10,0 .06em .08em #0008}
+.pc.b{color:#1d1412;text-shadow:0 1px 0 #ffffff40,0 .06em .08em #0007}
+.dot::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#1a3a33a6;box-shadow:0 0 0 2px #3fe0bd80}
+.cap::after{content:"";position:absolute;inset:5%;border-radius:50%;border:.7cqw solid #3fe0bdd9}
+.co{position:absolute;font-size:2.1cqw;font-weight:600;pointer-events:none;opacity:.8}
+.co.r{top:3%;left:5%}.co.f{bottom:2%;right:6%}
+.sq .co{color:var(--dark)}.sq.d .co{color:var(--light)}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#1a0c0fb3;z-index:5;border-radius:4px;padding:16px}
+.ov.on{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;max-width:320px;box-shadow:0 20px 40px #0008}
+.card h2{font:400 30px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 6px}
+.card p{margin:0 0 16px;color:var(--mut)}
+.promo{display:flex;gap:8px;justify-content:center}
+.promo button{width:64px;height:64px;font-size:44px;padding:0;font-family:"Apple Symbols","Segoe UI Symbol","DejaVu Sans",serif}
+aside{display:grid;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.box h3{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mut)}
+#status{font-size:20px;font-weight:600;line-height:1.3}
+#status small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#2b161b;border-radius:10px;padding:4px;gap:4px}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{min-height:44px;border:0;border-radius:8px;background:transparent;color:var(--mut);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#2b161b}
+button{font:inherit}
+.btn{min-height:48px;border:0;border-radius:10px;font-weight:600;font-size:16px;cursor:pointer;padding:0 16px;background:#55323a;color:var(--ink)}
+.btn.main{background:var(--acc);color:#0c2a23}
+.btns{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.lbl{font-size:13px;color:var(--mut);margin:12px 0 6px}
+#moves{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto;display:grid;grid-template-columns:2.4em 1fr 1fr;font-variant-numeric:tabular-nums;font-size:15px}
+#moves li{padding:3px 4px}
+#moves .n{color:var(--mut)}
+#moves .cur{background:#55323a;border-radius:6px}
+.capt{display:flex;flex-wrap:wrap;align-items:center;gap:2px;min-height:30px;font-size:24px;font-family:"Apple Symbols","Segoe UI Symbol","DejaVu Sans",serif}
+.capt b{font:600 13px Inter,sans-serif;color:var(--acc);margin-left:6px}
+.thinking #status::after{content:"";display:inline-block;width:10px;height:10px;margin-left:8px;border-radius:50%;background:var(--acc);animation:p 1s infinite}
+@keyframes p{50%{opacity:.2}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.frame{width:min(100%,680px)}}
+@media(prefers-reduced-motion:reduce){.thinking #status::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main>
+    <h1>체스</h1>
+    <p class="sub">말을 누르면 갈 수 있는 칸이 표시돼요.</p>
+    <div class="frame">
+      <div class="board" id="board" role="grid" aria-label="체스판"></div>
+      <div class="ov" id="promo"><div class="card"><h2>승진</h2><p>폰을 무엇으로 바꿀까요?</p><div class="promo" id="promoBtns"></div></div></div>
+      <div class="ov" id="end"><div class="card"><h2 id="endT"></h2><p id="endP"></p><button class="btn main" id="endNew" type="button">새 게임</button></div></div>
+    </div>
+  </main>
+  <aside>
+    <div class="box"><div id="status">불러오는 중</div></div>
+    <div class="box">
+      <h3>난이도</h3>
+      <div class="seg" id="lvl"><button type="button" data-v="0" id="lvl-0">쉬움</button><button type="button" data-v="1" id="lvl-1">보통</button><button type="button" data-v="2" id="lvl-2">어려움</button></div>
+      <p class="lbl">내 말 색</p>
+      <div class="seg two" id="clr"><button type="button" data-v="w" id="clr-w">백 (먼저)</button><button type="button" data-v="b" id="clr-b">흑</button></div>
+      <p class="note" id="clrNote">난이도는 바로, 색은 다음 게임부터 바뀌어요.</p>
+      <div class="btns" style="margin-top:14px"><button class="btn main" id="restart" type="button">재시작</button><button class="btn" id="undo" type="button">무르기</button></div>
+    </div>
+    <div class="box">
+      <h3>잡은 말</h3>
+      <div class="capt" id="capMe"></div>
+      <div class="capt" id="capAi"></div>
+    </div>
+    <div class="box">
+      <h3>기보</h3>
+      <ol id="moves"></ol>
+    </div>
+  </aside>
+</div>
+<script>
+{
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
+const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},VS='︎';
+const NM={k:'킹',q:'퀸',r:'룩',b:'비숍',n:'나이트',p:'폰'};
+const NO=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+const KO=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const BD=[[-1,-1],[-1,1],[1,-1],[1,1]],RD=[[-1,0],[1,0],[0,-1],[0,1]],QD=BD.concat(RD);
+const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
+const col=p=>p<'a'?'w':'b',opp=c=>c==='w'?'b':'w';
+const sqn=i=>'abcdefgh'[i&7]+(8-(i>>3));
+
+function parse(f){const b=[];for(const ch of f.replace(/\//g,''))if(/\d/.test(ch))for(let k=0;k<+ch;k++)b.push(null);else b.push(ch);return b}
+function fresh(){return{b:parse(START),turn:'w',cr:'KQkq',ep:-1,hm:0}}
+
+function attacked(b,sq,by){
+  const r=sq>>3,c=sq&7,U=s=>by==='w'?s.toUpperCase():s;
+  const P=U('p'),N=U('n'),K=U('k'),B=U('b'),R=U('r'),Q=U('q');
+  const pr=by==='w'?r+1:r-1;
+  if(pr>=0&&pr<8)for(const dc of[-1,1]){const c1=c+dc;if(c1>=0&&c1<8&&b[pr*8+c1]===P)return true}
+  for(const[dr,dc]of NO){const r1=r+dr,c1=c+dc;if(r1>=0&&r1<8&&c1>=0&&c1<8&&b[r1*8+c1]===N)return true}
+  for(const[dr,dc]of KO){const r1=r+dr,c1=c+dc;if(r1>=0&&r1<8&&c1>=0&&c1<8&&b[r1*8+c1]===K)return true}
+  for(const[dr,dc]of RD){let r1=r+dr,c1=c+dc;while(r1>=0&&r1<8&&c1>=0&&c1<8){const q=b[r1*8+c1];if(q){if(q===R||q===Q)return true;break}r1+=dr;c1+=dc}}
+  for(const[dr,dc]of BD){let r1=r+dr,c1=c+dc;while(r1>=0&&r1<8&&c1>=0&&c1<8){const q=b[r1*8+c1];if(q){if(q===B||q===Q)return true;break}r1+=dr;c1+=dc}}
+  return false;
+}
+function inCheck(st,c){const k=st.b.indexOf(c==='w'?'K':'k');return k<0||attacked(st.b,k,opp(c))}
+
+function gen(st,caps){
+  const b=st.b,me=st.turn,ms=[];
+  for(let i=0;i<64;i++){
+    const p=b[i];if(!p||col(p)!==me)continue;
+    const r=i>>3,c=i&7,t=p.toLowerCase();
+    if(t==='p'){
+      const d=me==='w'?-1:1,r1=r+d;if(r1<0||r1>7)continue;
+      const pr=r1===0||r1===7;
+      const push=(to,cap,ep)=>{if(pr)for(const q of 'qrbn')ms.push({f:i,t:to,cap,pr:q});else ms.push({f:i,t:to,cap,ep})};
+      if((!caps||pr)&&!b[r1*8+c]){push(r1*8+c,null);const sr=me==='w'?6:1;if(!caps&&r===sr&&!b[(r+2*d)*8+c])ms.push({f:i,t:(r+2*d)*8+c,cap:null,dbl:true})}
+      for(const dc of[-1,1]){const c1=c+dc;if(c1<0||c1>7)continue;const to=r1*8+c1;
+        if(b[to]&&col(b[to])!==me)push(to,b[to]);else if(to===st.ep)push(to,me==='w'?'p':'P',true)}
+    }else if(t==='n'||t==='k'){
+      for(const[dr,dc]of(t==='n'?NO:KO)){const r1=r+dr,c1=c+dc;if(r1<0||r1>7||c1<0||c1>7)continue;const to=r1*8+c1,q=b[to];if(q&&col(q)===me)continue;if(caps&&!q)continue;ms.push({f:i,t:to,cap:q})}
+      if(t==='k'&&!caps&&i===(me==='w'?60:4)&&!attacked(b,i,opp(me))){
+        const R=me==='w'?'R':'r',o=opp(me);
+        if(st.cr.includes(me==='w'?'K':'k')&&!b[i+1]&&!b[i+2]&&b[i+3]===R&&!attacked(b,i+1,o)&&!attacked(b,i+2,o))ms.push({f:i,t:i+2,cap:null,cs:'k'});
+        if(st.cr.includes(me==='w'?'Q':'q')&&!b[i-1]&&!b[i-2]&&!b[i-3]&&b[i-4]===R&&!attacked(b,i-1,o)&&!attacked(b,i-2,o))ms.push({f:i,t:i-2,cap:null,cs:'q'});
+      }
+    }else{
+      for(const[dr,dc]of(t==='b'?BD:t==='r'?RD:QD)){let r1=r+dr,c1=c+dc;
+        while(r1>=0&&r1<8&&c1>=0&&c1<8){const to=r1*8+c1,q=b[to];if(q){if(col(q)!==me)ms.push({f:i,t:to,cap:q});break}if(!caps)ms.push({f:i,t:to,cap:null});r1+=dr;c1+=dc}}
+    }
+  }
+  return ms;
+}
+function apply(st,m){
+  const b=st.b.slice(),p=b[m.f],me=st.turn;
+  b[m.t]=m.pr?(me==='w'?m.pr.toUpperCase():m.pr):p;b[m.f]=null;
+  if(m.ep)b[m.t+(me==='w'?8:-8)]=null;
+  if(m.cs==='k'){b[m.f+1]=b[m.f+3];b[m.f+3]=null}
+  if(m.cs==='q'){b[m.f-1]=b[m.f-4];b[m.f-4]=null}
+  let cr=st.cr;
+  if(p==='K')cr=cr.replace(/[KQ]/g,'');if(p==='k')cr=cr.replace(/[kq]/g,'');
+  for(const[s,ch]of[[63,'K'],[56,'Q'],[7,'k'],[0,'q']])if(m.f===s||m.t===s)cr=cr.replace(ch,'');
+  return{b,turn:opp(me),cr,ep:m.dbl?(m.f+m.t)/2:-1,hm:(p.toLowerCase()==='p'||m.cap)?0:st.hm+1};
+}
+function legal(st){return gen(st).filter(m=>!inCheck(apply(st,m),st.turn))}
+
+function evalW(b){
+  let s=0,mat=0;
+  for(let i=0;i<64;i++){const p=b[i];if(p&&p.toLowerCase()!=='p'&&p.toLowerCase()!=='k')mat+=VAL[p.toLowerCase()]}
+  const end=mat<=2600;
+  for(let i=0;i<64;i++){
+    const p=b[i];if(!p)continue;
+    const w=p<'a',t=p.toLowerCase(),r=i>>3,c=i&7,cen=(3.5-Math.abs(r-3.5))+(3.5-Math.abs(c-3.5));
+    let v=VAL[t];
+    const adv=w?6-r:r-1;
+    if(t==='p')v+=adv*(end?18:8)+((c===3||c===4)?adv*6:0);
+    else if(t==='n')v+=(cen-4)*9;
+    else if(t==='b')v+=(cen-4)*5;
+    else if(t==='q')v+=(cen-4)*2;
+    else if(t==='r')v+=((w&&r===1)||(!w&&r===6))?18:0;
+    else if(t==='k'){if(end)v+=(cen-4)*10;else{const home=w?r===7:r===0;v+=home?((c<=2||c>=6)?25:0):-30}}
+    s+=w?v:-v;
+  }
+  return s;
+}
+const ev=st=>st.turn==='w'?evalW(st.b):-evalW(st.b);
+const order=ms=>ms.sort((a,b)=>sc(b)-sc(a));
+const sc=m=>(m.cap?VAL[m.cap.toLowerCase()]*10+50:0)+(m.pr==='q'?800:0);
+
+function qs(st,a,bt,d){
+  const sp=ev(st);if(d===0||sp>=bt)return sp;if(sp>a)a=sp;
+  for(const m of order(gen(st,true))){const n=apply(st,m);if(inCheck(n,st.turn))continue;const v=-qs(n,-bt,-a,d-1);if(v>=bt)return v;if(v>a)a=v}
+  return a;
+}
+function ab(st,d,a,bt,ply,qd){
+  if(d===0)return qs(st,a,bt,qd);
+  let any=false,best=-1e9;
+  for(const m of order(gen(st))){const n=apply(st,m);if(inCheck(n,st.turn))continue;any=true;
+    const v=-ab(n,d-1,-bt,-a,ply+1,qd);if(v>best)best=v;if(v>a)a=v;if(a>=bt)break}
+  if(!any)return inCheck(st,st.turn)?-100000+ply:0;
+  return best;
+}
+const LV=[{d:1,q:0,noise:140,rand:.2},{d:2,q:4,noise:30,rand:0},{d:4,q:8,noise:0,rand:0}];
+function pick(st,lv){
+  const L=LV[lv],ms=order(legal(st));
+  if(Math.random()<L.rand)return ms[Math.floor(Math.random()*ms.length)];
+  let best=null,bv=-1e9,a=-1e9;
+  for(const m of ms){const v=-ab(apply(st,m),L.d-1,-1e9,-a+L.noise,1,L.q)+(L.noise?(Math.random()-.5)*L.noise:0);
+    if(v>bv){bv=v;best=m}if(!L.noise&&v>a)a=v}
+  return best;
+}
+function san(st,m,ls){
+  let s;
+  if(m.cs)s=m.cs==='k'?'O-O':'O-O-O';
+  else{const p=st.b[m.f].toUpperCase();
+    if(p==='P'){s=(m.cap?'abcdefgh'[m.f&7]+'x':'')+sqn(m.t)+(m.pr?'='+m.pr.toUpperCase():'')}
+    else{s=p;const ot=ls.filter(o=>o.t===m.t&&o.f!==m.f&&st.b[o.f]===st.b[m.f]);
+      if(ot.length){if(ot.every(o=>(o.f&7)!==(m.f&7)))s+='abcdefgh'[m.f&7];else if(ot.every(o=>(o.f>>3)!==(m.f>>3)))s+=8-(m.f>>3);else s+=sqn(m.f)}
+      s+=(m.cap?'x':'')+sqn(m.t)}}
+  const n=apply(st,m);if(inCheck(n,n.turn))s+=legal(n).length?'+':'#';
+  return s;
+}
+const key=st=>st.b.map(p=>p||'.').join('')+st.turn+st.cr+st.ep;
+function insufficient(b){const ps=b.filter(p=>p&&p.toLowerCase()!=='k');return ps.length===0||(ps.length===1&&'nb'.includes(ps[0].toLowerCase()))}
+
+const $=id=>document.getElementById(id);
+const boardEl=$('board');
+let G,sel=null,targets=[],ls=[],thinking=false,gid=0;
+let pref={lvl:1,clr:'w'};
+try{Object.assign(pref,JSON.parse(localStorage.getItem('chess-pref')||'{}'))}catch(e){}
+const savePref=()=>{try{localStorage.setItem('chess-pref',JSON.stringify(pref))}catch(e){}};
+
+function newGame(){
+  gid++;thinking=false;sel=null;targets=[];
+  const st=fresh();
+  G={st,hist:[],sans:[],keys:[key(st)],player:pref.clr,last:null,over:null};
+  $('end').classList.remove('on');$('promo').classList.remove('on');
+  refresh();
+  if(G.st.turn!==G.player)aiTurn();
+}
+function checkEnd(){
+  const st=G.st;ls=legal(st);
+  if(!ls.length){
+    if(inCheck(st,st.turn)){const win=st.turn!==G.player;G.over={t:win?'승리!':'패배',p:win?'체크메이트로 이겼어요.':'체크메이트를 당했어요.'}}
+    else G.over={t:'무승부',p:'스테일메이트: 둘 수 있는 수가 없어요.'};
+  }else if(st.hm>=100)G.over={t:'무승부',p:'50수 동안 잡기나 폰 이동이 없었어요.'};
+  else if(insufficient(st.b))G.over={t:'무승부',p:'체크메이트할 수 있는 말이 남지 않았어요.'};
+  else if(G.keys.filter(k=>k===G.keys[G.keys.length-1]).length>=3)G.over={t:'무승부',p:'같은 국면이 세 번 반복됐어요.'};
+}
+function doMove(m){
+  const s=san(G.st,m,legal(G.st));
+  G.hist.push({st:G.st,last:G.last});
+  G.sans.push(s);G.st=apply(G.st,m);G.keys.push(key(G.st));G.last={f:m.f,t:m.t};
+  sel=null;targets=[];
+  refresh();
+}
+function aiTurn(){
+  if(G.over)return;
+  thinking=true;refresh();
+  const id=gid,lv=pref.lvl;
+  setTimeout(()=>{
+    if(id!==gid)return;
+    const m=pick(G.st,lv);
+    thinking=false;
+    if(m)doMove(m);else refresh();
+  },350);
+}
+function refresh(){checkEnd();draw()}
+
+function draw(){
+  const st=G.st,flip=G.player==='b';
+  const chkSq=inCheck(st,st.turn)?st.b.indexOf(st.turn==='w'?'K':'k'):-1;
+  let h='';
+  for(let v=0;v<64;v++){
+    const i=flip?63-v:v,r=i>>3,c=i&7,p=st.b[i];
+    const tg=targets.find(m=>m.t===i);
+    const cl=['sq'];
+    if((r+c)%2)cl.push('d');
+    if(G.last&&(G.last.f===i||G.last.t===i))cl.push('last');
+    if(sel===i)cl.push('sel');
+    if(i===chkSq)cl.push('chk');
+    if(tg)cl.push(p||tg.ep?'cap':'dot');
+    const vr=v>>3,vc=v&7;
+    const lab=sqn(i)+(p?` ${col(p)==='w'?'백':'흑'} ${NM[p.toLowerCase()]}`:'')+(tg?', 이동 가능':'');
+    h+=`<button type="button" class="${cl.join(' ')}" data-i="${i}" id="sq-${sqn(i)}" aria-label="${lab}">`+
+      (vc===0?`<span class="co r">${8-r}</span>`:'')+(vr===7?`<span class="co f">${'abcdefgh'[c]}</span>`:'')+
+      (p?`<span class="pc ${col(p)}">${GL[p.toLowerCase()]}${VS}</span>`:'')+`</button>`;
+  }
+  boardEl.innerHTML=h;
+  const me=G.player==='w'?'백':'흑';
+  let s,sm='';
+  if(G.over){s=G.over.t;sm=G.over.p}
+  else if(thinking){s='컴퓨터가 생각 중';sm=['쉬움','보통','어려움'][pref.lvl]+' 난이도'}
+  else{s=`내 차례 (${me})`;sm=chkSq>=0?'체크! 킹을 지켜야 해요.':'움직일 말을 눌러 주세요.'}
+  $('status').innerHTML='';$('status').append(s);const sme=document.createElement('small');sme.textContent=sm;$('status').append(sme);
+  document.body.classList.toggle('thinking',thinking);
+  if(G.over){$('endT').textContent=G.over.t;$('endP').textContent=G.over.p;$('end').classList.add('on')}
+  let mv='';for(let k=0;k<G.sans.length;k+=2)mv+=`<li class="n">${k/2+1}.</li><li${k===G.sans.length-1?' class="cur"':''}>${G.sans[k]}</li><li${k+1===G.sans.length-1?' class="cur"':''}>${G.sans[k+1]||''}</li>`;
+  const ml=$('moves');ml.innerHTML=mv||'<li style="grid-column:1/-1;color:var(--mut)">아직 둔 수가 없어요.</li>';ml.scrollTop=ml.scrollHeight;
+  const cnt={p:8,n:2,b:2,r:2,q:1},lost={w:'',b:''},mat={w:0,b:0};
+  for(const c of['w','b'])for(const t of'qrbnp'){const on=st.b.filter(p=>p&&col(p)===c&&p.toLowerCase()===t).length;const n=Math.max(0,cnt[t]-on);lost[c]+=(GL[t]+VS).repeat(n)}
+  for(const p of st.b)if(p)mat[col(p)]+=VAL[p.toLowerCase()];
+  const ai=opp(G.player),d=mat[G.player]-mat[ai];
+  $('capMe').innerHTML=`<span style="color:var(--mut);font:13px Inter;margin-right:6px">나:</span><span style="color:${ai==='w'?'#fffaf0':'#1d1412'};text-shadow:0 0 1px ${ai==='w'?'#000':'#fff8'}">${lost[ai]}</span>${d>0?`<b>+${d/100|0}</b>`:''}`;
+  $('capAi').innerHTML=`<span style="color:var(--mut);font:13px Inter;margin-right:6px">컴퓨터:</span><span style="color:${G.player==='w'?'#fffaf0':'#1d1412'};text-shadow:0 0 1px ${G.player==='w'?'#000':'#fff8'}">${lost[G.player]}</span>${d<0?`<b>+${-d/100|0}</b>`:''}`;
+  $('undo').disabled=thinking||!G.hist.some(h=>h.st.turn===G.player);
+  for(const b of $('lvl').children)b.setAttribute('aria-pressed',String(+b.dataset.v===pref.lvl));
+  for(const b of $('clr').children)b.setAttribute('aria-pressed',String(b.dataset.v===pref.clr));
+  $('clrNote').textContent=pref.clr!==G.player?'재시작하면 '+(pref.clr==='w'?'백':'흑')+'으로 시작해요.':'난이도는 바로, 색은 다음 게임부터 바뀌어요.';
+}
+
+boardEl.addEventListener('click',e=>{
+  const el=e.target.closest('.sq');if(!el||G.over||thinking||G.st.turn!==G.player)return;
+  const i=+el.dataset.i,p=G.st.b[i];
+  if(sel!==null){
+    const ms=targets.filter(m=>m.t===i);
+    if(ms.length){
+      if(ms[0].pr){showPromo(ms);return}
+      doMove(ms[0]);aiTurn();return;
+    }
+  }
+  if(p&&col(p)===G.player&&sel!==i){sel=i;targets=ls.filter(m=>m.f===i)}else{sel=null;targets=[]}
+  draw();
+  const f=$('sq-'+sqn(i));if(f)f.focus();
+});
+function showPromo(ms){
+  const w=G.player==='w';
+  $('promoBtns').innerHTML='qrnb'.split('').map(q=>`<button type="button" class="btn" data-q="${q}" aria-label="${NM[q]}"><span class="pc ${w?'w':'b'}" style="font-size:44px">${GL[q]}${VS}</span></button>`).join('');
+  $('promo').classList.add('on');
+  $('promoBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('promo').classList.remove('on');doMove(ms.find(m=>m.pr===b.dataset.q));aiTurn()};
+  $('promoBtns').querySelector('button').focus();
+}
+$('restart').addEventListener('click',newGame);
+$('endNew').addEventListener('click',newGame);
+$('undo').addEventListener('click',()=>{
+  if(thinking)return;
+  while(G.hist.length){const h=G.hist.pop();G.st=h.st;G.last=h.last;G.sans.pop();G.keys.pop();if(G.st.turn===G.player)break}
+  G.over=null;sel=null;targets=[];$('end').classList.remove('on');refresh();
+});
+$('lvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pref.lvl=+b.dataset.v;savePref();draw()});
+$('clr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pref.clr=b.dataset.v;savePref();
+  if(!G.sans.length||G.over)newGame();else draw()});
+
+function start(data){
+  if(data&&data.G&&data.G.st){G=data.G;if(data.pref)pref=data.pref;refresh();if(!G.over&&G.st.turn!==G.player)aiTurn()}
+  else newGame();
+}
+window.claude?.hot?.snapshot?.(()=>({G,pref}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
